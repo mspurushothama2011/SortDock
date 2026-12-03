@@ -1,0 +1,294 @@
+{
+  "version": 2,
+  "ignore_files": ["desktop.ini", "thumbs.db", ".ds_store"],
+  "ignore_extensions": [".crdownload", ".part", ".tmp", ".opdownload"],
+  "rules": [
+    {
+      "id": "temp_junk",
+      "category": "Review & Cleanup",
+      "subcategory": "Temp & Lock Files",
+      "emoji": "🧹",
+      "priority": 100,
+      "filename_regex": ["^~\\$", "^New Text Document"],
+      "dedicated_extensions": [".bak"]
+    },
+    {
+      "id": "secrets_keys",
+      "category": "Dev & Data",
+      "subcategory": "Secrets & Keys",
+      "emoji": "🔐",
+      "priority": 98,
+      "dedicated_extensions": [".env", ".pem", ".key", ".p12"],
+      "filename_keywords": [
+        "recovery-codes", "recovery_codes", "service-account", "service_account",
+        "secret", "api-key", "api_key", "test-key", "credentials", "private_key",
+        "compass-connections", "token"
+      ],
+      "content_keywords": [
+        "private_key_id", "service_account", "BEGIN PRIVATE KEY", "recovery code",
+        "API_KEY=", "SECRET_KEY="
+      ]
+    },
+    {
+      "id": "ids_gov",
+      "category": "Personal & Legal",
+      "subcategory": "IDs & Gov Forms",
+      "emoji": "🏛️",
+      "priority": 95,
+      "filename_keywords": [
+        "aadhaar", "eaadhaar", "aadhar", "pan card", "passport", "voter",
+        "deed", "form 10", "income certificate", "caste certificate",
+        "ration", "driving license", "tax return", "id card", "birth certificate"
+      ],
+      "content_keywords": [
+        "unique identification authority", "uidai", "enrolment no", "aadhaar",
+        "income tax department", "form no. 10ac", "sale deed", "passport no"
+      ]
+    },
+    {
+      "id": "cad_plans",
+      "category": "Personal & Legal",
+      "subcategory": "Building Plans & CAD",
+      "emoji": "📐",
+      "priority": 94,
+      "dedicated_extensions": [".dwg", ".dxf", ".skp"],
+      "filename_keywords": ["building plan", "floor plan", "plot layout", "site plan", "elevation"]
+    },
+    {
+      "id": "career_resumes",
+      "category": "Career",
+      "subcategory": "Resumes & CVs",
+      "emoji": "📄",
+      "priority": 92,
+      "allowed_extensions": [".pdf", ".docx", ".doc"],
+      "filename_keywords": ["resume", "curriculum vitae"],
+      "filename_regex": ["\\bcv\\b", "\\bresume\\b"],
+      "content_keywords": [
+        "work experience", "technical skills", "curriculum vitae",
+        "software engineer", "career objective", "professional summary"
+      ],
+      "min_content_hits": 2
+    },
+    {
+      "id": "career_letters",
+      "category": "Career",
+      "subcategory": "Cover & Offer Letters",
+      "emoji": "💼",
+      "priority": 90,
+      "filename_keywords": [
+        "cover letter", "cover_letter", "offer letter", "offer_letter",
+        "internship report", "internship_weekly", "noc", "undertaking",
+        "under taking", "appointment letter", "relieving", "visiting card",
+        "hiring", "recommendation letter"
+      ],
+      "content_keywords": [
+        "dear hiring manager", "offer of employment", "pleased to offer",
+        "no objection certificate", "internship weekly"
+      ]
+    },
+    {
+      "id": "finance_fees",
+      "category": "Finance",
+      "subcategory": "College & Tuition Fees",
+      "emoji": "🎓",
+      "priority": 89,
+      "allowed_extensions": [".pdf", ".docx", ".png", ".jpg", ".jpeg"],
+      "filename_keywords": ["exam fee", "fees ", "tuition fee", "semester fee", "challan"],
+      "content_keywords": ["examination fee", "tuition fee", "college fee", "university fee"]
+    },
+    {
+      "id": "finance_receipts",
+      "category": "Finance",
+      "subcategory": "Invoices & Receipts",
+      "emoji": "💳",
+      "priority": 88,
+      "filename_keywords": [
+        "invoice", "receipt", "donation_receipt", "pay_", "bill",
+        "statement", "transactions", "order_", "payment", "gst"
+      ],
+      "content_keywords": [
+        "invoice number", "amount paid", "payment receipt", "razorpay",
+        "tax invoice", "transaction id", "receipt #", "grand total"
+      ]
+    },
+    {
+      "id": "academic_ppts",
+      "category": "Academic",
+      "subcategory": "Presentations & Seminars",
+      "emoji": "📊",
+      "priority": 87,
+      "dedicated_extensions": [".pptx", ".ppt", ".key"],
+      "allowed_extensions": [".pdf", ".pptx", ".ppt", ".key"],
+      "filename_keywords": ["ppt", "presentation", "seminar", "slides", "deck"]
+    },
+    {
+      "id": "academic_certs",
+      "category": "Academic",
+      "subcategory": "Certificates & Marksheets",
+      "emoji": "🏅",
+      "priority": 86,
+      "allowed_extensions": [".pdf", ".docx", ".png", ".jpg", ".jpeg"],
+      "filename_keywords": [
+        "certificate", "marksheet", "marks card", "convocation", "transcript",
+        "degree", "diploma", "badge"
+      ],
+      "content_keywords": [
+        "certificate of completion", "statement of marks",
+        "convocation", "provisional degree", "has successfully completed the course"
+      ]
+    },
+    {
+      "id": "academic_records",
+      "category": "Academic",
+      "subcategory": "Lab Records & Reports",
+      "emoji": "📚",
+      "priority": 85,
+      "allowed_extensions": [".pdf", ".docx", ".doc"],
+      "filename_keywords": [
+        "lab record", "record", "project report", "mini project", "thesis",
+        "srs_", "srs ", "front page", "frontpage", "report front",
+        "report result", "project document", "research paper",
+        "conference-template", "test case", "test_cases", "mind map", "dissertation"
+      ],
+      "content_keywords": [
+        "department of computer science", "master of science",
+        "software requirements specification", "submitted in partial fulfillment",
+        "bonafide", "literature review", "table of contents"
+      ],
+      "min_content_hits": 2
+    },
+    {
+      "id": "academic_notes",
+      "category": "Academic",
+      "subcategory": "Notes & Assignments",
+      "emoji": "📝",
+      "priority": 82,
+      "allowed_extensions": [".pdf", ".docx", ".doc", ".xlsx", ".xls", ".txt"],
+      "filename_keywords": [
+        "notes", "assignment", "unit ", "timetable", "attendance",
+        "syllabus", "lecture", "homework", "worksheet", "coursework",
+        "question bank", "study guide", "assessment"
+      ],
+      "content_keywords": [
+        "assignment", "unit 1", "unit 2", "unit 3", "unit 4", "unit 5",
+        "syllabus", "timetable", "lecture notes", "question bank"
+      ]
+    },
+    {
+      "id": "software_installers",
+      "category": "Software & Archives",
+      "subcategory": "Installers & Apps",
+      "emoji": "⚙️",
+      "priority": 80,
+      "dedicated_extensions": [".exe", ".msi", ".msix", ".apk", ".appx", ".dmg", ".iso"]
+    },
+    {
+      "id": "software_archives",
+      "category": "Software & Archives",
+      "subcategory": "Archives & Zips",
+      "emoji": "📦",
+      "priority": 78,
+      "dedicated_extensions": [".zip", ".rar", ".7z", ".tar", ".gz", ".tgz"]
+    },
+    {
+      "id": "img_diagrams",
+      "category": "Images",
+      "subcategory": "Diagrams & Architecture",
+      "emoji": "🗺️",
+      "priority": 76,
+      "allowed_extensions": [".png", ".jpg", ".jpeg", ".webp", ".svg"],
+      "filename_keywords": [
+        "diagram", "diag", "drawio", "architecture", "use-case", "use case",
+        "activity", "flow", "erd", "uml", "wireframe",
+        "schema", "flowchart", "mind map"
+      ]
+    },
+    {
+      "id": "img_screenshots",
+      "category": "Images",
+      "subcategory": "Screenshots",
+      "emoji": "📱",
+      "priority": 74,
+      "allowed_extensions": [".png", ".jpg", ".jpeg", ".webp", ".pdf"],
+      "filename_keywords": ["screenshot", "screen shot", "snip", "capture"]
+    },
+    {
+      "id": "img_whatsapp",
+      "category": "Images",
+      "subcategory": "WhatsApp & Personal Photos",
+      "emoji": "📸",
+      "priority": 72,
+      "allowed_extensions": [".jpg", ".jpeg", ".png", ".heic", ".webp"],
+      "filename_regex": ["^IMG-\\d{8}-WA", "^WhatsApp Image", "^IMG_\\d+", "^PXL_\\d+", "^DSC\\d+"]
+    },
+    {
+      "id": "img_wallpapers_assets",
+      "category": "Images",
+      "subcategory": "Wallpapers & Assets",
+      "emoji": "🎨",
+      "priority": 70,
+      "allowed_extensions": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico"],
+      "filename_keywords": [
+        "wallpaper", "4k", "logo", "stamp", "qrcode", "qr", "removebg",
+        "icon", "banner", "template", "poster", "thumbnail"
+      ]
+    },
+    {
+      "id": "media_videos_academic",
+      "category": "Media",
+      "subcategory": "Tutorial & Project Videos",
+      "emoji": "🎓",
+      "priority": 68,
+      "allowed_extensions": [".mp4", ".mov", ".mkv", ".webm", ".avi"],
+      "filename_keywords": ["demo", "tutorial", "lecture", "recording", "presentation", "seminar"]
+    },
+    {
+      "id": "media_videos",
+      "category": "Media",
+      "subcategory": "Videos",
+      "emoji": "🎬",
+      "priority": 65,
+      "extensions": [".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v", ".3gp"]
+    },
+    {
+      "id": "media_audio",
+      "category": "Media",
+      "subcategory": "Audio & Music",
+      "emoji": "🎵",
+      "priority": 64,
+      "extensions": [".mp3", ".m4a", ".wav", ".flac", ".ogg", ".aac"]
+    },
+    {
+      "id": "dev_datasets",
+      "category": "Dev & Data",
+      "subcategory": "Datasets & Spreadsheets",
+      "emoji": "📈",
+      "priority": 62,
+      "extensions": [".csv", ".xlsx", ".xls", ".tsv", ".parquet", ".pbix", ".sqlite", ".db"]
+    },
+    {
+      "id": "dev_code_docs",
+      "category": "Dev & Data",
+      "subcategory": "Code, Notes & Web",
+      "emoji": "💻",
+      "priority": 60,
+      "extensions": [".md", ".txt", ".json", ".html", ".htm", ".url", ".py", ".js", ".ts", ".css", ".xml", ".yaml", ".yml", ".sql", ".sh", ".bat"]
+    },
+    {
+      "id": "img_general",
+      "category": "Images",
+      "subcategory": "Other Images",
+      "emoji": "🖼️",
+      "priority": 50,
+      "extensions": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".heic", ".tif", ".tiff", ".svg"]
+    },
+    {
+      "id": "docs_general",
+      "category": "Documents",
+      "subcategory": "General Documents",
+      "emoji": "📑",
+      "priority": 40,
+      "extensions": [".pdf", ".docx", ".doc", ".rtf", ".odt"]
+    }
+  ]
+}

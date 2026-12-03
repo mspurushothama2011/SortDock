@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SortDock</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M4 8a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Top Chrome (stays fixed while the whole page scrolls underneath) -->
+  <div class="sticky-dock" id="stickyDock">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" data-icon="folder"></span>
+          <span class="brand-name">SortDock</span>
+          <span class="status-pill" id="statusPill">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Ready to scan</span>
+          </span>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn ghost" id="btnHelp" title="How this works">
+            <span data-icon="help"></span><span>Guide</span>
+          </button>
+          <button class="btn" id="btnOllama" title="Optional local AI for uncertain files">
+            <span data-icon="sparkles"></span><span id="ollamaLabel">Local AI</span>
+          </button>
+          <button class="btn" id="btnRules" title="Customize folder categories & keywords">
+            <span data-icon="sliders"></span><span>Rules</span>
+          </button>
+          <button class="btn" id="btnHistory" title="Restore files from a previous sort">
+            <span data-icon="undo"></span><span>Undo</span>
+            <span class="pill-count" id="undoBadge" hidden>0</span>
+          </button>
+          <button class="btn icon-only" id="btnTheme" aria-label="Toggle light or dark mode" title="Toggle theme"></button>
+          <button class="btn primary" id="btnApply" hidden>
+            <span data-icon="check"></span><span id="applyLabel">Sort into folders</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-bar" id="progressBanner" hidden>
+      <div class="container">
+        <div class="progress-inner">
+          <div class="progress-left">
+            <strong id="progressText">Working...</strong>
+            <span class="progress-file" id="progressFile"></span>
+          </div>
+          <div class="progress-stats num">
+            <span id="progressCount"></span>
+            <span id="progressEta"></span>
+            <strong id="progressPct">0%</strong>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Pinned Folder Bar & KPI Summary Strip (shown after scan) -->
+    <div class="pinned-summary" id="pinnedSummary" hidden>
+      <div class="container summary-stack">
+        <div class="subbar">
+          <div class="paths-row">
+            <div class="path-group" title="Source folder to scan">
+              <span class="path-tag">From</span>
+              <input id="folderInput" type="text" class="path-input" aria-label="Source folder">
+              <button class="btn small" id="btnPick">Browse</button>
+              <button class="btn small" id="btnScan" title="Re-scan folder"><span data-icon="refresh"></span><span>Rescan</span></button>
+              <button class="btn small ghost" id="btnOpenRoot" title="Open source folder in Windows Explorer"><span data-icon="external"></span></button>
+            </div>
+
+            <div class="path-group dest-group" title="Where organized folders will be created">
+              <span class="path-tag">Save to</span>
+              <input id="destInput" type="text" class="path-input" aria-label="Destination folder">
+              <button class="btn small" id="btnPickDest">Browse</button>
+              <button class="btn small ghost" id="btnResetDest" title="Reset to same as source folder">Same</button>
+            </div>
+          </div>
+
+          <div class="subbar-right">
+            <label class="toggle-pill" title="Classify and move existing subfolders intact (protects SortDock and sorted category folders)">
+              <input type="checkbox" id="chkIncludeFolders">
+              <span>Include folders</span>
+            </label>
+            <div class="view-seg" role="tablist" aria-label="View mode">
+              <button class="seg-btn" id="tabFolders" aria-pressed="true"><span data-icon="grid"></span><span>Folders</span></button>
+              <button class="seg-btn" id="tabFiles" aria-pressed="false"><span data-icon="list"></span><span>All Files</span></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="kpis" aria-label="Summary">
+          <button class="kpi" data-kpi="all">
+            <span class="k-label">Loose files</span>
+            <strong class="num" id="kFiles">0</strong>
+            <small id="kFolders">0 existing folders untouched</small>
+          </button>
+          <button class="kpi" data-kpi="all">
+            <span class="k-label">Total size</span>
+            <strong class="num" id="kSize">0 MB</strong>
+            <small id="kEnabled">0 selected to sort</small>
+          </button>
+          <button class="kpi" data-kpi="dupes">
+            <span class="k-label">Exact duplicates</span>
+            <strong class="num" id="kDupes">0</strong>
+            <small id="kDupeSize">0 MB reclaimable</small>
+          </button>
+          <button class="kpi" data-kpi="installers">
+            <span class="k-label">Installers (.exe / .apk)</span>
+            <strong class="num" id="kInst">0</strong>
+            <small id="kInstSize">0 MB in installers</small>
+          </button>
+          <button class="kpi" data-kpi="low">
+            <span class="k-label">Worth checking</span>
+            <strong class="num" id="kLow">0</strong>
+            <small id="kSecrets">0 secrets &amp; keys protected</small>
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided Welcome View (only visible before first scan) -->
+  <section class="welcome-wrap" id="welcomeView">
+    <div class="welcome-card">
+      <div class="welcome-eyebrow">100% local &amp; offline · Preview before moving</div>
+      <h1>Organize your Downloads cleanly</h1>
+      <p class="welcome-sub">Inspects filenames, reads inside PDFs, Word docs, slides, and ZIPs, groups exact duplicates, and lets you review every folder before moving a single file.</p>
+
+      <div class="folder-picker-box">
+        <label for="welcomeFolder">Folder to organize</label>
+        <div class="folder-input-row">
+          <input id="welcomeFolder" type="text" placeholder="C:\Users\you\Downloads">
+          <button class="btn" id="btnWelcomePick"><span data-icon="folder"></span><span>Browse</span></button>
+          <button class="btn primary" id="btnWelcomeScan"><span data-icon="search"></span><span>Scan Folder</span></button>
+        </div>
+        <label class="welcome-opt">
+          <input type="checkbox" id="welcomeIncludeFolders">
+          <span>Also include existing subfolders (moves each folder intact into its matching category)</span>
+        </label>
+      </div>
+
+      <ol class="steps-strip">
+        <li>
+          <span class="step-num">1</span>
+          <div><strong>Safe scan</strong><p>Reads files without moving or deleting anything. Existing folders stay untouched.</p></div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div><strong>Review &amp; adjust</strong><p>Browse proposed folders, preview images or PDF text, and reassign or skip any file.</p></div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div><strong>Sort with 1-click Undo</strong><p>Moves files cleanly into two-level folders and saves a full undo log.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Main Scrollable Page Content (only visible after scan) -->
+  <div class="page-body" id="mainView" hidden>
+    <div class="container">
+      <!-- View 1: Visual Folder Cards Overview -->
+      <section class="cards-view" id="cardsView">
+        <div class="cards-head">
+          <div>
+            <h2>Proposed folder structure</h2>
+            <p class="muted">Click any folder or subfolder to inspect its files, preview images/PDF text, or adjust where files go.</p>
+          </div>
+          <div class="quick-pills" id="overviewPills"></div>
+        </div>
+        <div class="folder-grid" id="folderGrid"></div>
+      </section>
+
+      <!-- View 2: Detailed File Explorer + Sticky Sidebar -->
+      <main class="workspace" id="filesView" hidden>
+        <aside class="sidebar">
+          <div class="side-block">
+            <div class="side-label">Quick Views</div>
+            <div id="quickFilters" class="nav-list"></div>
+          </div>
+          <div class="side-block">
+            <div class="side-label">Proposed Folders</div>
+            <div id="categoryTree" class="nav-list"></div>
+          </div>
+        </aside>
+
+        <section class="list-pane">
+          <div class="list-toolbar">
+            <div class="search-wrap">
+              <span data-icon="search"></span>
+              <input id="searchInput" type="search" placeholder="Search filenames, reasons, or extracted PDF/DOCX text (press /)">
+            </div>
+            <select id="sortSelect" class="select-ctrl" aria-label="Sort files">
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="size">Sort: Largest first</option>
+              <option value="conf">Sort: Worth checking first</option>
+              <option value="cat">Sort: Destination folder</option>
+            </select>
+            <span class="result-meta num" id="resultCount">0 files</span>
+          </div>
+
+          <!-- Contextual selection bar: only appears when checkboxes are checked -->
+          <div class="selection-bar" id="selectionBar" hidden>
+            <span class="sel-count"><strong id="selCount">0</strong> selected</span>
+            <span class="sel-sep"></span>
+            <label class="sel-label" for="bulkTarget">Reassign planned folder:</label>
+            <select id="bulkTarget" class="select-ctrl"></select>
+            <button class="btn small primary" id="btnBulkAssign">Update plan</button>
+            <button class="btn small" id="btnBulkSkip">Skip from sort</button>
+            <button class="btn small" id="btnBulkInclude">Include in sort</button>
+            <button class="btn small ghost" id="btnClearSel">Clear</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th class="col-chk"><input type="checkbox" id="chkAll" title="Select all shown files"></th>
+                  <th>File</th>
+                  <th class="col-dest">Planned Destination</th>
+                  <th>How it was classified</th>
+                  <th class="col-status">Status</th>
+                  <th class="col-act">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fileRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="modalDialog" class="modal-dialog"></dialog>
+  <dialog id="pickerDialog" class="modal-dialog"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
